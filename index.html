@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#140e09" />
+    <meta
+      name="description"
+      content="Wanderly — a continuous cinematic journey through Taj Mahal, Santorini, Kyoto, Banff, Machu Picchu, and the Maldives."
+    />
+    <title>Wanderly</title>
+    <link
+      rel="preload"
+      as="image"
+      href="/fallback/taj-mahal-2400.avif"
+      type="image/avif"
+      media="(min-width: 1024px)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="/fallback/taj-mahal-mobile.avif"
+      type="image/avif"
+      media="(max-width: 1023px)"
+      fetchpriority="high"
+    />
+    <script>
+      ;(function () {
+        try {
+          var saved = localStorage.getItem('wanderly-motion')
+          var reduce = saved
+            ? saved === 'reduce'
+            : window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          if (reduce) document.documentElement.dataset.motion = 'reduce'
+        } catch (e) {}
+      })()
+    </script>
+
+    <meta property="og:title" content="Wanderly: a cinematic journey" />
+<meta property="og:description" content="Plan and book trips to the Taj Mahal, Santorini, Kyoto, Banff, Machu Picchu and the Maldives." />
+<meta property="og:image" content="https://YOUR-DOMAIN/fallback/taj-mahal-2400.avif" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>Wanderly is a cinematic journey and needs JavaScript enabled.</noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
